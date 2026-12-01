@@ -156,7 +156,7 @@ export async function analyzeCharts({ data: raw }: { data: unknown }): Promise<A
         },
         signal: AbortSignal.timeout(120_000),
         body: JSON.stringify({
-          model: "gemini-2.5-flash",
+          model: "gemini-3.8-flash",
           temperature: 0.2,
           max_tokens: 8000,
           reasoning_effort: "low",
