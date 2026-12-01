@@ -93,7 +93,7 @@ export default function App() {
     if (!h4 || !m15 || busy) return;
     if (!getApiKey()) {
       setShowKey(true);
-      setError("Añade tu clave de xAI en Ajustes para poder leer las capturas.");
+      setError("Añade tu clave de Gemini en Ajustes para poder leer las capturas.");
       return;
     }
     setBusy(true);
@@ -162,12 +162,12 @@ export default function App() {
         {showKey ? (
           <div className="mt-3 max-w-xl rounded-2xl border border-fg/10 bg-fg/5 p-4">
             <label className="block">
-              <span className="text-xs tracking-widest text-muted uppercase">Clave de API de xAI</span>
+              <span className="text-xs tracking-widest text-muted uppercase">Clave de API de Gemini</span>
               <input
                 type="password"
                 value={keyDraft}
                 onChange={(event) => setKeyDraft(event.target.value)}
-                placeholder={hasKey ? "Ya hay una guardada. Pega otra para cambiarla." : "xai-…"}
+                placeholder={hasKey ? "Ya hay una guardada. Pega otra para cambiarla." : "AIza…"}
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
@@ -175,7 +175,7 @@ export default function App() {
               />
             </label>
             <p className="mt-2 text-xs text-muted">
-              Se guarda solo en este teléfono y se envía únicamente a api.x.ai para leer tus capturas.
+              Se guarda solo en este teléfono y se envía únicamente a Google (Gemini) para leer tus capturas.
             </p>
             <div className="mt-3 flex gap-2">
               <button

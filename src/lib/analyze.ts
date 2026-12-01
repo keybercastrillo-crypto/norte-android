@@ -106,7 +106,7 @@ Responde SOLO un objeto JSON, sin markdown, con estas claves exactas:
 Todos los textos visibles en español, claros, sin jerga vacía. Precios tal como se leen en el eje, sin redondear a un número que no esté.`;
 }
 
-const KEY_STORAGE = "norte-xai-key-v1";
+const KEY_STORAGE = "norte-gemini-key-v1";
 
 export function getApiKey(): string {
   try {
@@ -135,7 +135,7 @@ export async function analyzeCharts({ data: raw }: { data: unknown }): Promise<A
     }
     const apiKey = getApiKey();
     if (!apiKey) {
-      return { ok: false, error: "Falta tu clave de xAI. Añádela en Ajustes." };
+      return { ok: false, error: "Falta tu clave de Gemini. Añádela en Ajustes." };
     }
 
     const userText = [
@@ -148,18 +148,18 @@ export async function analyzeCharts({ data: raw }: { data: unknown }): Promise<A
 
     let response: Response;
     try {
-      response = await fetch("https://api.x.ai/v1/chat/completions", {
+      response = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${apiKey}`,
         },
-        signal: AbortSignal.timeout(90_000),
+        signal: AbortSignal.timeout(120_000),
         body: JSON.stringify({
-          model: "grok-4.5",
+          model: "gemini-2.5-flash",
           temperature: 0.2,
-          max_tokens: 3500,
-          response_format: { type: "json_object" },
+          max_tokens: 8000,
+          reasoning_effort: "low",
           messages: [
             { role: "system", content: systemPrompt() },
             {
@@ -168,11 +168,11 @@ export async function analyzeCharts({ data: raw }: { data: unknown }): Promise<A
                 { type: "text", text: userText },
                 {
                   type: "image_url",
-                  image_url: { url: `data:image/jpeg;base64,${data.h4}`, detail: "high" },
+                  image_url: { url: `data:image/jpeg;base64,${data.h4}` },
                 },
                 {
                   type: "image_url",
-                  image_url: { url: `data:image/jpeg;base64,${data.m15}`, detail: "high" },
+                  image_url: { url: `data:image/jpeg;base64,${data.m15}` },
                 },
               ],
             },
